@@ -48,12 +48,13 @@
             <p>of migrants in the World Bank’s Colombia reading had <strong>not validated their degrees</strong>.<sup>[1]</sup></p>
             <small>Non-validation—not a rejection rate or proof that recognition alone produces employment.</small>
           </div>
-          <div class="pathway pathway--horizontal" aria-label="Pathway from permission to decent work">
-            <div class="pathway__step is-complete"><span>1</span><b>Permission</b></div>
-            <div class="pathway__step is-blocked"><span>2</span><b>Recognition</b></div>
-            <div class="pathway__step"><span>3</span><b>Hiring</b></div>
-            <div class="pathway__step"><span>4</span><b>Decent work</b></div>
+          <div class="pathway pathway--horizontal" aria-label="Explore the pathway from permission to decent work">
+            <button class="pathway__step is-complete" type="button" data-path-step="permission" aria-pressed="false"><span>1</span><b>Permission</b></button>
+            <button class="pathway__step is-blocked is-active" type="button" data-path-step="recognition" aria-pressed="true"><span>2</span><b>Recognition</b></button>
+            <button class="pathway__step" type="button" data-path-step="hiring" aria-pressed="false"><span>3</span><b>Hiring</b></button>
+            <button class="pathway__step" type="button" data-path-step="work" aria-pressed="false"><span>4</span><b>Decent work</b></button>
           </div>
+          <div class="interaction-note" id="path-detail" aria-live="polite"><b>Recognition barrier:</b> documents, information, affordability, and assessment capacity can stop legal permission from becoming a usable opportunity.</div>
         </div>
       </div>
       <blockquote class="opening-quote reveal">Immediate income matters, but the first available job should not become the limit of someone’s opportunities.</blockquote>
@@ -81,11 +82,12 @@
         <div><h2>Build a credible, limited partnership.</h2></div>
         <p>Fund local capacity and work through trusted community connections—drawing on delivery lessons from Koboko, Kampala, and Nairobi.<sup>[3]</sup></p>
       </div>
-      <div class="timeline timeline--compact">
-        <article class="timeline__item reveal"><span>Days 1–30</span><h3>Listen + assess</h3><p>Review assistance and consult displaced people and potential partners.</p><b>Barrier assessment + shortlist</b></article>
-        <article class="timeline__item reveal"><span>Days 31–60</span><h3>Scope + cost</h3><p>Select one location and qualification category based on need and readiness.</p><b>Costed pilot + criteria</b></article>
-        <article class="timeline__item reveal"><span>Days 61–100</span><h3>Agree + safeguard</h3><p>Set responsibilities, procedures, safeguards, financing, and baseline measures.</p><b>Implementation agreement</b></article>
+      <div class="timeline timeline--compact" aria-label="Select a phase of the first 100 days">
+        <button class="timeline__item reveal is-active" type="button" data-phase="listen" aria-pressed="true"><span>Days 1–30</span><strong>Listen + assess</strong><i>Review assistance and consult displaced people and potential partners.</i><b>Barrier assessment + shortlist</b></button>
+        <button class="timeline__item reveal" type="button" data-phase="scope" aria-pressed="false"><span>Days 31–60</span><strong>Scope + cost</strong><i>Select one location and qualification category based on need and readiness.</i><b>Costed pilot + criteria</b></button>
+        <button class="timeline__item reveal" type="button" data-phase="agree" aria-pressed="false"><span>Days 61–100</span><strong>Agree + safeguard</strong><i>Set responsibilities, procedures, safeguards, financing, and baseline measures.</i><b>Implementation agreement</b></button>
       </div>
+      <div class="phase-detail reveal" id="phase-detail" aria-live="polite"><span>Decision gate</span><b>Proceed only if a willing partner and a documented recognition barrier are identified.</b></div>
       <div class="partner-ribbon reveal" aria-label="Partnership responsibilities">
         <span>Country A<small>finance · negotiate · evaluate</small></span>
         <span>Host authorities<small>standards · procedures · decisions</small></span>
@@ -102,10 +104,10 @@
         <div class="section-heading section-heading--light reveal"><h2>Reach, fairness, and standards.</h2></div>
         <blockquote class="tradeoff-quote reveal">More intensive support may reach fewer people initially. Processing only easy cases may produce impressive numbers while leaving those with greater barriers behind.</blockquote>
       </div>
-      <div class="tradeoff-grid">
-        <article class="reveal"><span>Risk</span><h3>Outreach creates a queue</h3><p>Demand rises without enough evaluators.</p><b>Fund assessment capacity alongside outreach.</b></article>
-        <article class="reveal"><span>Risk</span><h3>Easy cases dominate</h3><p>Headline numbers reward complete files.</p><b>Use transparent, needs-based criteria.</b></article>
-        <article class="reveal"><span>Risk</span><h3>Standards appear weakened</h3><p>Alternative evidence raises concern.</p><b>Distinguish missing records from missing skills.</b></article>
+      <div class="tradeoff-grid" aria-label="Select each risk to reveal the policy response">
+        <button class="tradeoff-card reveal" type="button" data-tradeoff aria-expanded="false"><span>Risk</span><strong>Outreach creates a queue</strong><i>Demand rises without enough evaluators.</i><b class="tradeoff-response">Response: fund assessment capacity alongside outreach.</b><small>Reveal response</small></button>
+        <button class="tradeoff-card reveal" type="button" data-tradeoff aria-expanded="false"><span>Risk</span><strong>Easy cases dominate</strong><i>Headline numbers reward complete files.</i><b class="tradeoff-response">Response: use transparent, needs-based criteria.</b><small>Reveal response</small></button>
+        <button class="tradeoff-card reveal" type="button" data-tradeoff aria-expanded="false"><span>Risk</span><strong>Standards appear weakened</strong><i>Alternative evidence raises concern.</i><b class="tradeoff-response">Response: distinguish missing records from missing skills.</b><small>Reveal response</small></button>
       </div>
       <p class="honesty reveal">This pilot addresses <strong>one barrier</strong>. It does not replace labor protections, anti-discrimination measures, or broader livelihood support.</p>
     </section>

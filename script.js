@@ -61,5 +61,53 @@ sourceDialog.addEventListener('click', (event) => {
   if (event.target === sourceDialog) sourceDialog.close();
 });
 
+const pathwayDetails = {
+  permission: '<b>Permission:</b> legal eligibility is necessary, but it does not address whether qualifications can be used.',
+  recognition: '<b>Recognition barrier:</b> documents, information, affordability, and assessment capacity can stop legal permission from becoming a usable opportunity.',
+  hiring: '<b>Hiring access:</b> recognized qualifications still meet employer practices, discrimination, and limited vacancies.',
+  work: '<b>Decent work:</b> employment must also provide fair conditions, protection, and meaningful choice.'
+};
+
+const pathDetail = document.querySelector('#path-detail');
+document.querySelectorAll('[data-path-step]').forEach((button) => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('[data-path-step]').forEach((step) => {
+      step.classList.remove('is-active');
+      step.setAttribute('aria-pressed', 'false');
+    });
+    button.classList.add('is-active');
+    button.setAttribute('aria-pressed', 'true');
+    pathDetail.innerHTML = pathwayDetails[button.dataset.pathStep];
+  });
+});
+
+const phaseDetails = {
+  listen: 'Proceed only if a willing partner and a documented recognition barrier are identified.',
+  scope: 'Proceed only with a realistic qualification category, delivery capacity, transparent criteria, and a costed design.',
+  agree: 'Open intake only after responsibilities, safeguards, financing, and baseline measures are secured.'
+};
+
+const phaseDetail = document.querySelector('#phase-detail b');
+document.querySelectorAll('[data-phase]').forEach((button) => {
+  button.addEventListener('click', () => {
+    document.querySelectorAll('[data-phase]').forEach((phase) => {
+      phase.classList.remove('is-active');
+      phase.setAttribute('aria-pressed', 'false');
+    });
+    button.classList.add('is-active');
+    button.setAttribute('aria-pressed', 'true');
+    phaseDetail.textContent = phaseDetails[button.dataset.phase];
+  });
+});
+
+document.querySelectorAll('[data-tradeoff]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    button.querySelector('small').textContent = expanded ? 'Reveal response' : 'Hide response';
+  });
+});
+
 const initialIndex = panels.findIndex((panel) => `#${panel.id}` === window.location.hash);
+if (initialIndex > 0) panels[initialIndex].scrollIntoView({ block: 'start' });
 updateDeck(initialIndex >= 0 ? initialIndex : 0);
