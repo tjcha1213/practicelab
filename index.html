@@ -11,18 +11,14 @@
 <body>
   <a class="skip-link" href="#problem">Skip to presentation</a>
 
-  <header class="deck-header" aria-label="Presentation controls">
-    <a class="wordmark" href="#problem" aria-label="Return to first slide">
-      <span>Credential recognition</span>
-      <span class="wordmark__sub">Policy proposal</span>
-    </a>
-    <div class="deck-meta" aria-live="polite">
-      <span id="section-name">The problem</span>
-      <span><b id="current-slide">01</b> / 05</span>
-    </div>
-    <nav class="deck-controls" aria-label="Slide navigation">
-      <button id="prev" type="button" aria-label="Previous slide">Previous</button>
-      <button id="next" type="button" aria-label="Next slide">Next</button>
+  <header class="deck-header" aria-label="Presentation navigation">
+    <nav class="dial-nav" aria-label="Jump to a slide">
+      <a href="#problem" data-dial-index="0" aria-current="page"><span>1</span><b>Problem</b></a>
+      <a href="#recommendations" data-dial-index="1"><span>2</span><b>Recommendations</b></a>
+      <a href="#implementation" data-dial-index="2"><span>3</span><b>Implementation</b></a>
+      <a href="#tradeoffs" data-dial-index="3"><span>4</span><b>Tradeoffs</b></a>
+      <a href="#outcomes" data-dial-index="4"><span>5</span><b>Outcomes</b></a>
+      <a href="#sources" data-dial-index="5"><span>6</span><b>Sources</b></a>
     </nav>
     <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
   </header>
@@ -32,18 +28,30 @@
       <div class="panel__number" aria-hidden="true">01</div>
       <div class="slide-topline reveal">
         <p class="eyebrow">The problem</p>
-        <button class="source-button" type="button" data-open-sources>Sources</button>
       </div>
       <div class="problem-layout">
         <div class="problem-copy reveal">
-          <h1>Permission to work.<br><em>Qualifications left unrecognized.</em></h1>
-          <p class="lede">Formal eligibility is only the start. International assistance must also address the practical barriers between permission to work and meaningful employment.</p>
+          <h1>Barriers to qualification recognition.</h1>
+          <p class="lede">Financial, documentary, and procedural barriers can prevent displaced people from obtaining recognition. Which can in turn limit employment choices, social inclusion, and the everyday protection that more secure livelihoods can support.<sup>[1][2]</sup></p>
         </div>
         <div class="problem-evidence reveal">
+          <figure class="mini-venn">
+            <svg viewBox="0 0 520 275" role="img" aria-labelledby="venn-title venn-desc">
+              <title id="venn-title">Overlapping barriers to qualification recognition</title>
+              <desc id="venn-desc">Documentation, procedural, and financial barriers can operate separately or overlap, leaving qualifications unrecognized.</desc>
+              <circle class="venn-disc" cx="190" cy="102" r="98" fill="#d8d8d8" fill-opacity=".58" stroke="#111111" stroke-width="2"/>
+              <circle class="venn-disc" cx="330" cy="102" r="98" fill="#cccccc" fill-opacity=".6" stroke="#111111" stroke-width="2"/>
+              <circle class="venn-disc" cx="260" cy="174" r="98" fill="#bcbcbc" fill-opacity=".56" stroke="#111111" stroke-width="2"/>
+              <text x="190" y="76" text-anchor="middle" class="venn-label">DOCUMENTARY</text>
+              <text x="330" y="76" text-anchor="middle" class="venn-label">PROCEDURAL</text>
+              <text x="260" y="218" text-anchor="middle" class="venn-label">FINANCIAL</text>
+              <rect x="164" y="121" width="192" height="46" rx="23" fill="#111111"/>
+              <text x="260" y="140" text-anchor="middle" class="venn-center"><tspan x="260">QUALIFICATIONS</tspan><tspan x="260" dy="15">UNRECOGNIZED</tspan></text>
+            </svg>
+          </figure>
           <div class="stat-block stat-block--compact">
             <span class="stat">93%</span>
             <p>of migrants in the World Bank’s Colombia report had <strong>not validated their degrees</strong>.<sup>[1]</sup></p>
-            <small>Reported reasons included missing documents and unfamiliarity with procedures. Non-validation is not a rejection rate or proof that recognition alone produces employment.</small>
           </div>
           <div class="pathway pathway--horizontal" aria-label="Explore the pathway from permission to decent work">
             <button class="pathway__step is-complete" type="button" data-path-step="permission" aria-pressed="false"><span>1</span><b>Permission</b></button>
@@ -51,93 +59,125 @@
             <button class="pathway__step" type="button" data-path-step="hiring" aria-pressed="false"><span>3</span><b>Hiring</b></button>
             <button class="pathway__step" type="button" data-path-step="work" aria-pressed="false"><span>4</span><b>Decent work</b></button>
           </div>
-          <div class="interaction-note" id="path-detail" aria-live="polite"><b>Recognition barrier:</b> documents, information, affordability, and assessment capacity can stop legal permission from becoming a usable opportunity.</div>
         </div>
       </div>
-      <blockquote class="opening-quote reveal">Immediate income matters, but the first available job should not become the limit of someone’s opportunities.</blockquote>
     </section>
 
     <section class="panel panel--warm" id="recommendations" data-title="Recommendations">
       <div class="panel__number" aria-hidden="true">02</div>
       <div class="slide-topline reveal"><p class="eyebrow">Recommendations</p></div>
       <div class="section-heading section-heading--row reveal">
-        <div><h2>One targeted partnership.<br>Three connected actions.</h2></div>
-        <p><strong>Support a focused qualification-recognition partnership</strong> that expands employment choices while preserving host-country professional standards.<sup>[1][2]</sup></p>
+        <div><h2>Inform, facilitate, and coordinate.</h2></div>
+        <p><strong>Build a targeted local and international assistance partnership</strong> that makes pathways understandable, procedures usable, and institutional responsibilities coherent.<sup>[1][5]</sup></p>
       </div>
       <div class="actions-grid actions-grid--compact">
-        <article class="action reveal"><span class="action__index">01</span><div><p class="action__verb">Make visible</p><h3>Explain the pathway</h3><p>Trusted, in-person guidance on eligibility, costs, documents, support, and review.</p></div></article>
-        <article class="action reveal"><span class="action__index">02</span><div><p class="action__verb">Make accessible</p><h3>Remove application barriers</h3><p>Needs-based help with fees, records, verification, preparation, and caregiving constraints.</p></div></article>
-        <article class="action reveal"><span class="action__index">03</span><div><p class="action__verb">Make possible</p><h3>Fund fair assessment</h3><p>Evaluator capacity and, where permitted, alternative verification for incomplete records.</p></div></article>
+        <div class="action-group reveal">
+          <button class="action" type="button" data-recommendation aria-controls="recommendation-detail-1" aria-expanded="false"><span class="action__index">01</span><span><span class="action__verb">Inform</span><span class="action__title">Make pathways understandable and visible</span></span></button>
+          <div class="action-description" id="recommendation-detail-1" hidden><p>Fund awareness programs and guidance from trusted local organizations and organizations led by displaced people. Help employers and service providers understand recognized qualifications.</p></div>
+        </div>
+        <div class="action-group reveal">
+          <button class="action" type="button" data-recommendation aria-controls="recommendation-detail-2" aria-expanded="false"><span class="action__index">02</span><span><span class="action__verb">Facilitate</span><span class="action__title">Make procedures usable and approachable</span></span></button>
+          <div class="action-description" id="recommendation-detail-2" hidden><p>Provide needs-based financial and application help, clearer processing stages, and sufficient evaluator capacity.</p></div>
+        </div>
+        <div class="action-group reveal">
+          <button class="action" type="button" data-recommendation aria-controls="recommendation-detail-3" aria-expanded="false"><span class="action__index">03</span><span><span class="action__verb">Coordinate</span><span class="action__title">Align responsible institutions</span></span></button>
+          <div class="action-description" id="recommendation-detail-3" hidden><p>Support secure digitalization of documentation and verification to improve coordination between host and origin countries. Engage institutions in countries of origin only where safe and feasible.</p></div>
+        </div>
       </div>
-      <div class="guardrail reveal"><span>Donor government funds and convenes</span><span>Host authorities retain standards and recognition decisions</span></div>
     </section>
 
     <section class="panel panel--blue" id="implementation" data-title="Implementation">
       <div class="panel__number" aria-hidden="true">03</div>
       <div class="slide-topline reveal"><p class="eyebrow">Implementation</p></div>
       <div class="section-heading section-heading--row section-heading--light reveal">
-        <div><h2>Turn the proposal into a funded partnership.</h2></div>
-        <p>Use the first 100 days to identify a willing host-government partner, consult displaced communities, and agree on funding and responsibilities.<sup>[2]</sup></p>
+        <div><h2>Local delivery with international support.</h2></div>
+        <p><strong>A shared implementation plan from the beginning.</strong> The ministries coordinate funding and partnerships. Host and origin country education, labor, and professional authorities retain responsibility for recognition decisions, while municipal services and organizations led by displaced people support applicants and identify barriers that formal procedures may overlook.<sup>[4][5]</sup></p>
       </div>
       <div class="implementation-grid" aria-label="Explore the implementation workstreams">
-        <button class="implementation-card reveal is-active" type="button" data-phase="listen" aria-pressed="true"><span>Understand</span><strong>Assess the context</strong><i>Consult displaced communities, review existing assistance, and identify a willing government partner.</i><b>Barrier assessment + partner shortlist</b></button>
-        <button class="implementation-card reveal" type="button" data-phase="scope" aria-pressed="false"><span>Define</span><strong>Design the pilot</strong><i>Select one location and qualification category, then agree on funding and responsibilities.</i><b>Costed design + transparent criteria</b></button>
-        <button class="implementation-card reveal" type="button" data-phase="agree" aria-pressed="false"><span>Protect</span><strong>Establish safeguards</strong><i>Set fair procedures, local support, baseline measures, and follow-up beyond implementation.</i><b>Agreement + outcome plan</b></button>
+        <div class="implementation-group reveal">
+          <button class="implementation-card" type="button" data-implementation aria-controls="implementation-detail-1" aria-expanded="false"><span>First 100 days</span><strong>Design a manageable pilot</strong></button>
+          <div class="implementation-description" id="implementation-detail-1" hidden><p>Assess needs, consult communities, conduct ethnographic research, select scope, secure funding, and establish clear responsibilities.</p><b>Needs assessment + funded plan</b><small>Recognition arrangements remain distinct from immigration status and permission to work.</small></div>
+        </div>
+        <div class="implementation-group reveal">
+          <button class="implementation-card" type="button" data-implementation aria-controls="implementation-detail-2" aria-expanded="false"><span>Pilot mechanisms</span><strong>Test safe pathways</strong></button>
+          <div class="implementation-description" id="implementation-detail-2" hidden><p>Where rules permit, examine expedited assessment, supervised practice, or temporary professional permission with competence checks.</p><b>Safeguards + distinct authority</b><small>These pathways require legal authority, competence checks, and appropriate safeguards.</small></div>
+        </div>
+        <div class="implementation-group reveal">
+          <button class="implementation-card" type="button" data-implementation aria-controls="implementation-detail-3" aria-expanded="false"><span>Longer term</span><strong>Build shared infrastructure</strong></button>
+          <div class="implementation-description" id="implementation-detail-3" hidden><p>Develop verification agreements, shared formats, and secure digital records with assisted and offline access.</p><b>Less repetition + data restraint</b><small>Digital systems should limit unnecessary data sharing and avoid unsafe contact with authorities in countries of origin.</small></div>
+        </div>
       </div>
-      <div class="phase-detail reveal" id="phase-detail" aria-live="polite"><span>Decision gate</span><b>Proceed only if a willing partner and a documented recognition barrier are identified.</b></div>
-      <div class="partner-ribbon reveal" aria-label="Partnership responsibilities">
-        <span>Donor government<small>finance · negotiate · evaluate</small></span>
-        <span>Host authorities<small>standards · procedures · decisions</small></span>
-        <span>Local institutions<small>navigation · assessment</small></span>
-        <span>Displaced-led groups<small>reach · design · feedback</small></span>
-      </div>
-      <p class="capacity-note reveal">Koboko is a delivery precedent—not evidence of a tested recognition pilot.<sup>[2]</sup></p>
     </section>
 
     <section class="panel panel--ink" id="tradeoffs" data-title="Tradeoffs">
       <div class="panel__number" aria-hidden="true">04</div>
       <div class="slide-topline reveal"><p class="eyebrow">Tradeoffs</p></div>
-      <div class="tradeoff-layout">
-        <div class="section-heading section-heading--light reveal"><h2>Reach, fairness, and standards.</h2></div>
-        <blockquote class="tradeoff-quote reveal">Supporting incomplete records requires more resources. Processing only easy cases risks excluding people with greater barriers—including women and young people.<sup>[1]</sup></blockquote>
+      <div class="section-heading section-heading--row section-heading--light reveal">
+        <div><h2>Speed, standards, fairness, and political acceptance.</h2></div>
+        <p><strong>Balance faster access with credible safeguards.</strong> Clearer procedures can expand access while maintaining professional competence, public safety, institutional authority, privacy, and equitable participation.<sup>[4][3]</sup></p>
       </div>
-      <div class="tradeoff-grid" aria-label="Select each risk to reveal the policy response">
-        <button class="tradeoff-card reveal" type="button" data-tradeoff aria-expanded="false"><span>Risk</span><strong>Outreach creates a queue</strong><i>Demand rises without enough evaluators.</i><b class="tradeoff-response">Response: fund assessment capacity alongside outreach.</b><small>Reveal response</small></button>
-        <button class="tradeoff-card reveal" type="button" data-tradeoff aria-expanded="false"><span>Risk</span><strong>Easy cases dominate</strong><i>Headline numbers reward complete files and fewer support needs.</i><b class="tradeoff-response">Response: use transparent, needs-based criteria and monitor who is excluded.</b><small>Reveal response</small></button>
-        <button class="tradeoff-card reveal" type="button" data-tradeoff aria-expanded="false"><span>Risk</span><strong>Standards appear weakened</strong><i>Alternative evidence raises concern.</i><b class="tradeoff-response">Response: distinguish missing records from missing skills.</b><small>Reveal response</small></button>
+      <div class="tradeoff-grid tradeoff-grid--four" aria-label="Explore each risk and policy response">
+        <div class="tradeoff-group reveal">
+          <button class="tradeoff-card" type="button" data-tradeoff aria-controls="tradeoff-detail-1" aria-expanded="false"><span>Speed + safety</span><strong>Competence and safety safeguards</strong></button>
+          <div class="tradeoff-description" id="tradeoff-detail-1" hidden><p>Competence, public safety, and institutional authority must remain credible.</p><b>Response: retain transparent standards, competence checks, and appropriate safeguards.</b></div>
+        </div>
+        <div class="tradeoff-group reveal">
+          <button class="tradeoff-card" type="button" data-tradeoff aria-controls="tradeoff-detail-2" aria-expanded="false"><span>Fairness</span><strong>Exclusion risk</strong></button>
+          <div class="tradeoff-description" id="tradeoff-detail-2" hidden><p>Incomplete records can trigger exclusion, and quick cases can crowd out people who actually need help.</p><b>Response: use approved alternatives, funded assistance, and monitor who remains unserved.</b></div>
+        </div>
+        <div class="tradeoff-group reveal">
+          <button class="tradeoff-card" type="button" data-tradeoff aria-controls="tradeoff-detail-3" aria-expanded="false"><span>Political acceptance</span><strong>Competing stakeholder interests</strong></button>
+          <div class="tradeoff-description" id="tradeoff-detail-3" hidden><p>Workers, employers, professional bodies, and consumers may weigh jobs, wages, staffing, and quality differently.</p><b>Response: consult openly without treating displacement or missing records as evidence of low ability.</b></div>
+        </div>
+        <div class="tradeoff-group reveal">
+          <button class="tradeoff-card" type="button" data-tradeoff aria-controls="tradeoff-detail-4" aria-expanded="false"><span>Digital access</span><strong>Privacy and accessibility risks</strong></button>
+          <div class="tradeoff-description" id="tradeoff-detail-4" hidden><p>Digital systems can exclude people with limited connectivity and expose sensitive data.</p><b>Response: preserve assisted and offline access, minimize data sharing, and avoid unsafe origin country contact.</b></div>
+        </div>
       </div>
-      <p class="honesty reveal">Recognition addresses <strong>one barrier</strong>. It cannot create jobs, eliminate discrimination, or replace labor protections and broader livelihood support.</p>
     </section>
 
     <section class="panel panel--final" id="outcomes" data-title="Expected outcomes">
       <div class="panel__number" aria-hidden="true">05</div>
       <div class="slide-topline reveal">
         <p class="eyebrow">Expected outcomes</p>
-        <button class="source-button source-button--dark" type="button" data-open-sources>Sources</button>
       </div>
-      <div class="section-heading reveal"><h2>Measure opportunities gained—not applications counted.</h2></div>
-      <div class="outcome-grid">
-        <article class="reveal"><span>Access</span><h3>A usable pathway</h3><p>Lower participant costs, reasonable processing times, and fewer preventable exits.</p></article>
-        <article class="reveal"><span>Fair recognition</span><h3>Assessment with reasons</h3><p>Meaningful access for applicants with incomplete records and clear explanations of decisions.</p></article>
-        <article class="reveal"><span>Practical outcomes</span><h3>More choice + stability</h3><p>Improved opportunities for suitable, safe work and progress toward participants’ own livelihood goals.</p></article>
+      <div class="section-heading section-heading--row reveal">
+        <div><h2>Greater agency and sustainable protection.</h2></div>
+        <p><strong>Process outputs are not necessarily actual protection outcomes.</strong> We need to use baseline and follow-up evidence, involve participants in defining success, include unsuccessful applicants and people who discontinue, and examine differences by age, gender, caregiving responsibilities, and documentation availability.<sup>[3][5]</sup></p>
       </div>
-      <div class="ask reveal">
-        <p>Decision requested</p>
-        <h3>Authorize the design of a targeted recognition-support partnership.</h3>
-        <span>Establish a baseline; follow participants—including those who discontinue assistance—and adapt, expand, or stop based on evidence. Do not assume aid savings.</span>
+      <div class="outcome-grid outcome-grid--four" aria-label="Explore the evaluation criteria">
+        <div class="outcome-group reveal">
+          <button class="outcome-card" type="button" data-outcome aria-controls="outcome-detail-1" aria-expanded="false"><span>Access</span><strong>Awareness, cost, and processing time</strong></button>
+          <div class="outcome-description" id="outcome-detail-1" hidden><p>Assess awareness of available support, application costs, processing time, abandonment, and eligible people left unserved.</p></div>
+        </div>
+        <div class="outcome-group reveal">
+          <button class="outcome-card" type="button" data-outcome aria-controls="outcome-detail-2" aria-expanded="false"><span>Employment + protection</span><strong>Suitable work and income stability</strong></button>
+          <div class="outcome-description" id="outcome-detail-2" hidden><p>Assess access to suitable work, income stability, working conditions, and practical access to remedies.</p></div>
+        </div>
+        <div class="outcome-group reveal">
+          <button class="outcome-card" type="button" data-outcome aria-controls="outcome-detail-3" aria-expanded="false"><span>Agency + inclusion</span><strong>Choice, participation, and belonging</strong></button>
+          <div class="outcome-description" id="outcome-detail-3" hidden><p>Assess participants’ ability to pursue preferred pathways and their reported participation, belonging, and freedom to choose.</p></div>
+        </div>
+        <div class="outcome-group reveal">
+          <button class="outcome-card" type="button" data-outcome aria-controls="outcome-detail-4" aria-expanded="false"><span>Sustainability</span><strong>Lasting benefits and institutional capacity</strong></button>
+          <div class="outcome-description" id="outcome-detail-4" hidden><p>Assess whether benefits persist, institutional capacity improves, and household stability increases without premature withdrawal of support.</p></div>
+        </div>
       </div>
     </section>
-  </main>
 
-  <dialog class="source-dialog" id="source-dialog" aria-labelledby="source-title">
-    <form method="dialog"><button class="dialog-close" aria-label="Close sources">×</button></form>
-    <p class="eyebrow">Evidence + caveats</p>
-    <h2 id="source-title">Source notes</h2>
-    <div class="sources">
-      <details open><summary>[1] Colombia evidence</summary><p>Luz Karine Ardila Vargas, María Eugenia Dávalos, and Andrés Felipe García-Suaza. <cite>Barriers to the Integration of Venezuelan Migrants and Refugees in Colombia: Policy Lessons from the Migration Pulse Survey.</cite> World Bank, June 2023, pp. 19, 21, and 26–27. The report documents degree-validation barriers, differentiated barriers affecting women and young people, and the importance of accessible information. The 93% figure does not establish the causal employment effect of recognition.</p></details>
-      <details><summary>[2] Urban refugee partnerships</summary><p>Johnstone Kotut, Anneleen Vos, Helen Dempster, and Harrison Tang. <cite>How Donors Can Better Support Urban Refugees in Kampala and Nairobi.</cite> CGD Policy Paper 323, Center for Global Development, March 2024, pp. 6–7. The paper supports donor engagement with local authorities and community partners. Koboko provides a municipal delivery precedent, not evidence of a tested qualification-recognition pilot.</p></details>
-    </div>
-  </dialog>
+    <section class="panel panel--sources" id="sources" data-title="Sources">
+      <div class="panel__number" aria-hidden="true">06</div>
+      <div class="slide-topline"><p class="eyebrow">Sources</p></div>
+      <div class="section-heading"><h2>Selected sources.</h2></div>
+      <ol class="sources">
+        <li>Ardila Vargas, Luz Karine, María Eugenia Dávalos, and Andrés Felipe García-Suaza. 2023. <cite>Barriers to the Integration of Venezuelan Migrants and Refugees in Colombia: Policy Lessons from the Migration Pulse Survey.</cite> World Bank. See especially pp. 19 and 21.</li>
+        <li>Inter-Agency Coordination Platform for Refugees and Migrants from Venezuela (R4V). <a href="https://rmrp.r4v.info/eyr2024/"><cite>RMRP 2024 End-Year Report.</cite></a> “Integration,” subsection “Lessons Learned.”</li>
+        <li>International Labour Organization. 2024. <cite>Decent Work for Displaced People: Lessons from the Experiences of Venezuelan Migrant and Refugee Workers in Colombia and Brazil.</cite> Research brief, January.</li>
+        <li>Beazley. 2025. <cite>Addressing Forced Displacement Through Social Protection: Policy Reflections for Humanitarian–Development Convergence.</cite></li>
+        <li>Milner, James, Mustafa Alio, and Rez Gardi. 2022. “Meaningful Refugee Participation: An Emerging Norm in the Global Refugee Regime.” <cite>Refugee Survey Quarterly.</cite></li>
+      </ol>
+    </section>
+  </main>
 
   <script src="script.js"></script>
 </body>

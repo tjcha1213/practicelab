@@ -1,40 +1,37 @@
 const panels = [...document.querySelectorAll('.panel')];
 const header = document.querySelector('.deck-header');
-const sectionName = document.querySelector('#section-name');
-const currentSlide = document.querySelector('#current-slide');
 const progressBar = document.querySelector('#progress-bar');
-const previousButton = document.querySelector('#prev');
-const nextButton = document.querySelector('#next');
+const dialLinks = [...document.querySelectorAll('[data-dial-index]')];
 
 let activeIndex = 0;
 
 function updateDeck(index) {
   activeIndex = Math.max(0, Math.min(index, panels.length - 1));
   const panel = panels[activeIndex];
-  sectionName.textContent = panel.dataset.title;
-  currentSlide.textContent = String(activeIndex + 1).padStart(2, '0');
   progressBar.style.width = `${((activeIndex + 1) / panels.length) * 100}%`;
   header.classList.toggle('is-dark', panel.classList.contains('panel--ink') || panel.classList.contains('panel--blue'));
-  previousButton.disabled = activeIndex === 0;
-  nextButton.disabled = activeIndex === panels.length - 1;
+  dialLinks.forEach((link, linkIndex) => {
+    if (linkIndex === activeIndex) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
 }
 
 function goTo(index) {
   panels[Math.max(0, Math.min(index, panels.length - 1))].scrollIntoView({ behavior: 'smooth' });
 }
 
-previousButton.addEventListener('click', () => goTo(activeIndex - 1));
-nextButton.addEventListener('click', () => goTo(activeIndex + 1));
-
 document.addEventListener('keydown', (event) => {
-  if (document.querySelector('#source-dialog')?.open) return;
   if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(event.key)) {
     event.preventDefault();
-    goTo(activeIndex + 1);
+    const targetIndex = Math.min(activeIndex + 1, panels.length - 1);
+    goTo(targetIndex);
+    dialLinks[targetIndex].focus({ preventScroll: true });
   }
   if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(event.key)) {
     event.preventDefault();
-    goTo(activeIndex - 1);
+    const targetIndex = Math.max(activeIndex - 1, 0);
+    goTo(targetIndex);
+    dialLinks[targetIndex].focus({ preventScroll: true });
   }
   if (event.key === 'Home') goTo(0);
   if (event.key === 'End') goTo(panels.length - 1);
@@ -48,27 +45,10 @@ const observer = new IntersectionObserver((entries) => {
       history.replaceState(null, '', `#${entry.target.id}`);
     }
   });
-}, { threshold: 0.55 });
+}, { threshold: 0.35 });
 
 panels.forEach((panel) => observer.observe(panel));
 
-const sourceDialog = document.querySelector('#source-dialog');
-document.querySelectorAll('[data-open-sources]').forEach((button) => {
-  button.addEventListener('click', () => sourceDialog.showModal());
-});
-
-sourceDialog.addEventListener('click', (event) => {
-  if (event.target === sourceDialog) sourceDialog.close();
-});
-
-const pathwayDetails = {
-  permission: '<b>Permission:</b> legal eligibility is necessary, but it does not address whether qualifications can be used.',
-  recognition: '<b>Recognition barrier:</b> documents, information, affordability, and assessment capacity can stop legal permission from becoming a usable opportunity.',
-  hiring: '<b>Hiring access:</b> recognized qualifications still meet employer practices, discrimination, and limited vacancies.',
-  work: '<b>Decent work:</b> employment must also provide fair conditions, protection, and meaningful choice.'
-};
-
-const pathDetail = document.querySelector('#path-detail');
 document.querySelectorAll('[data-path-step]').forEach((button) => {
   button.addEventListener('click', () => {
     document.querySelectorAll('[data-path-step]').forEach((step) => {
@@ -77,35 +57,103 @@ document.querySelectorAll('[data-path-step]').forEach((button) => {
     });
     button.classList.add('is-active');
     button.setAttribute('aria-pressed', 'true');
-    pathDetail.innerHTML = pathwayDetails[button.dataset.pathStep];
   });
 });
 
-const phaseDetails = {
-  listen: 'Proceed only if consultations confirm a documented recognition barrier and a willing host-government partner.',
-  scope: 'Proceed only with a realistic qualification category, transparent criteria, delivery capacity, and committed funding.',
-  agree: 'Open intake only after responsibilities, safeguards, baseline measures, and follow-up arrangements are secured.'
-};
+const recommendationCards = [...document.querySelectorAll('[data-recommendation]')];
 
-const phaseDetail = document.querySelector('#phase-detail b');
-document.querySelectorAll('[data-phase]').forEach((button) => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('[data-phase]').forEach((phase) => {
-      phase.classList.remove('is-active');
-      phase.setAttribute('aria-pressed', 'false');
-    });
-    button.classList.add('is-active');
-    button.setAttribute('aria-pressed', 'true');
-    phaseDetail.textContent = phaseDetails[button.dataset.phase];
+function showRecommendation(card) {
+  recommendationCards.forEach((item) => {
+    const isActive = item === card;
+    item.classList.toggle('is-active', isActive);
+    item.setAttribute('aria-expanded', String(isActive));
+    document.querySelector(`#${item.getAttribute('aria-controls')}`).hidden = !isActive;
   });
+}
+
+function hideRecommendation(card) {
+  card.classList.remove('is-active');
+  card.setAttribute('aria-expanded', 'false');
+  document.querySelector(`#${card.getAttribute('aria-controls')}`).hidden = true;
+}
+
+recommendationCards.forEach((card) => {
+  card.addEventListener('pointerenter', () => showRecommendation(card));
+  card.addEventListener('pointerleave', () => hideRecommendation(card));
+  card.addEventListener('focus', () => showRecommendation(card));
+  card.addEventListener('blur', () => hideRecommendation(card));
+  card.addEventListener('click', () => showRecommendation(card));
 });
 
-document.querySelectorAll('[data-tradeoff]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const expanded = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!expanded));
-    button.querySelector('small').textContent = expanded ? 'Reveal response' : 'Hide response';
+const implementationCards = [...document.querySelectorAll('[data-implementation]')];
+
+function showImplementation(card) {
+  implementationCards.forEach((item) => {
+    const isActive = item === card;
+    item.classList.toggle('is-active', isActive);
+    item.setAttribute('aria-expanded', String(isActive));
+    document.querySelector(`#${item.getAttribute('aria-controls')}`).hidden = !isActive;
   });
+}
+
+function hideImplementation(card) {
+  card.classList.remove('is-active');
+  card.setAttribute('aria-expanded', 'false');
+  document.querySelector(`#${card.getAttribute('aria-controls')}`).hidden = true;
+}
+
+implementationCards.forEach((card) => {
+  card.addEventListener('pointerenter', () => showImplementation(card));
+  card.addEventListener('pointerleave', () => hideImplementation(card));
+  card.addEventListener('focus', () => showImplementation(card));
+  card.addEventListener('blur', () => hideImplementation(card));
+  card.addEventListener('click', () => showImplementation(card));
+});
+
+const tradeoffCards = [...document.querySelectorAll('[data-tradeoff]')];
+
+function showTradeoff(card) {
+  tradeoffCards.forEach((item) => {
+    const isActive = item === card;
+    item.setAttribute('aria-expanded', String(isActive));
+    document.querySelector(`#${item.getAttribute('aria-controls')}`).hidden = !isActive;
+  });
+}
+
+function hideTradeoff(card) {
+  card.setAttribute('aria-expanded', 'false');
+  document.querySelector(`#${card.getAttribute('aria-controls')}`).hidden = true;
+}
+
+tradeoffCards.forEach((card) => {
+  card.addEventListener('pointerenter', () => showTradeoff(card));
+  card.addEventListener('pointerleave', () => hideTradeoff(card));
+  card.addEventListener('focus', () => showTradeoff(card));
+  card.addEventListener('blur', () => hideTradeoff(card));
+  card.addEventListener('click', () => showTradeoff(card));
+});
+
+const outcomeCards = [...document.querySelectorAll('[data-outcome]')];
+
+function showOutcome(card) {
+  outcomeCards.forEach((item) => {
+    const isActive = item === card;
+    item.setAttribute('aria-expanded', String(isActive));
+    document.querySelector(`#${item.getAttribute('aria-controls')}`).hidden = !isActive;
+  });
+}
+
+function hideOutcome(card) {
+  card.setAttribute('aria-expanded', 'false');
+  document.querySelector(`#${card.getAttribute('aria-controls')}`).hidden = true;
+}
+
+outcomeCards.forEach((card) => {
+  card.addEventListener('pointerenter', () => showOutcome(card));
+  card.addEventListener('pointerleave', () => hideOutcome(card));
+  card.addEventListener('focus', () => showOutcome(card));
+  card.addEventListener('blur', () => hideOutcome(card));
+  card.addEventListener('click', () => showOutcome(card));
 });
 
 const initialIndex = panels.findIndex((panel) => `#${panel.id}` === window.location.hash);
