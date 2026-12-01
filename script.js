@@ -60,100 +60,55 @@ document.querySelectorAll('[data-path-step]').forEach((button) => {
   });
 });
 
-const recommendationCards = [...document.querySelectorAll('[data-recommendation]')];
+const hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)');
+const disclosureSelector = '[data-recommendation], [data-implementation], [data-tradeoff], [data-outcome]';
 
-function showRecommendation(card) {
-  recommendationCards.forEach((item) => {
-    const isActive = item === card;
-    item.classList.toggle('is-active', isActive);
-    item.setAttribute('aria-expanded', String(isActive));
-    document.querySelector(`#${item.getAttribute('aria-controls')}`).hidden = !isActive;
+function createDisclosureGroup(selector) {
+  const cards = [...document.querySelectorAll(selector)];
+
+  function setOpen(card, open) {
+    card.classList.toggle('is-active', open);
+    card.setAttribute('aria-expanded', String(open));
+    document.querySelector(`#${card.getAttribute('aria-controls')}`).hidden = !open;
+  }
+
+  function closeAll(except = null) {
+    cards.forEach((card) => setOpen(card, card === except));
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('pointerenter', () => {
+      if (hoverCapable.matches) closeAll(card);
+    });
+    card.addEventListener('pointerleave', () => {
+      if (hoverCapable.matches) setOpen(card, false);
+    });
+    card.addEventListener('focus', () => {
+      if (hoverCapable.matches) closeAll(card);
+    });
+    card.addEventListener('blur', () => {
+      if (hoverCapable.matches) setOpen(card, false);
+    });
+    card.addEventListener('click', () => {
+      if (hoverCapable.matches) return;
+      const shouldOpen = card.getAttribute('aria-expanded') !== 'true';
+      closeAll(shouldOpen ? card : null);
+    });
   });
+
+  return { closeAll };
 }
 
-function hideRecommendation(card) {
-  card.classList.remove('is-active');
-  card.setAttribute('aria-expanded', 'false');
-  document.querySelector(`#${card.getAttribute('aria-controls')}`).hidden = true;
-}
+const disclosureGroups = [
+  createDisclosureGroup('[data-recommendation]'),
+  createDisclosureGroup('[data-implementation]'),
+  createDisclosureGroup('[data-tradeoff]'),
+  createDisclosureGroup('[data-outcome]')
+];
 
-recommendationCards.forEach((card) => {
-  card.addEventListener('pointerenter', () => showRecommendation(card));
-  card.addEventListener('pointerleave', () => hideRecommendation(card));
-  card.addEventListener('focus', () => showRecommendation(card));
-  card.addEventListener('blur', () => hideRecommendation(card));
-  card.addEventListener('click', () => showRecommendation(card));
-});
-
-const implementationCards = [...document.querySelectorAll('[data-implementation]')];
-
-function showImplementation(card) {
-  implementationCards.forEach((item) => {
-    const isActive = item === card;
-    item.classList.toggle('is-active', isActive);
-    item.setAttribute('aria-expanded', String(isActive));
-    document.querySelector(`#${item.getAttribute('aria-controls')}`).hidden = !isActive;
-  });
-}
-
-function hideImplementation(card) {
-  card.classList.remove('is-active');
-  card.setAttribute('aria-expanded', 'false');
-  document.querySelector(`#${card.getAttribute('aria-controls')}`).hidden = true;
-}
-
-implementationCards.forEach((card) => {
-  card.addEventListener('pointerenter', () => showImplementation(card));
-  card.addEventListener('pointerleave', () => hideImplementation(card));
-  card.addEventListener('focus', () => showImplementation(card));
-  card.addEventListener('blur', () => hideImplementation(card));
-  card.addEventListener('click', () => showImplementation(card));
-});
-
-const tradeoffCards = [...document.querySelectorAll('[data-tradeoff]')];
-
-function showTradeoff(card) {
-  tradeoffCards.forEach((item) => {
-    const isActive = item === card;
-    item.setAttribute('aria-expanded', String(isActive));
-    document.querySelector(`#${item.getAttribute('aria-controls')}`).hidden = !isActive;
-  });
-}
-
-function hideTradeoff(card) {
-  card.setAttribute('aria-expanded', 'false');
-  document.querySelector(`#${card.getAttribute('aria-controls')}`).hidden = true;
-}
-
-tradeoffCards.forEach((card) => {
-  card.addEventListener('pointerenter', () => showTradeoff(card));
-  card.addEventListener('pointerleave', () => hideTradeoff(card));
-  card.addEventListener('focus', () => showTradeoff(card));
-  card.addEventListener('blur', () => hideTradeoff(card));
-  card.addEventListener('click', () => showTradeoff(card));
-});
-
-const outcomeCards = [...document.querySelectorAll('[data-outcome]')];
-
-function showOutcome(card) {
-  outcomeCards.forEach((item) => {
-    const isActive = item === card;
-    item.setAttribute('aria-expanded', String(isActive));
-    document.querySelector(`#${item.getAttribute('aria-controls')}`).hidden = !isActive;
-  });
-}
-
-function hideOutcome(card) {
-  card.setAttribute('aria-expanded', 'false');
-  document.querySelector(`#${card.getAttribute('aria-controls')}`).hidden = true;
-}
-
-outcomeCards.forEach((card) => {
-  card.addEventListener('pointerenter', () => showOutcome(card));
-  card.addEventListener('pointerleave', () => hideOutcome(card));
-  card.addEventListener('focus', () => showOutcome(card));
-  card.addEventListener('blur', () => hideOutcome(card));
-  card.addEventListener('click', () => showOutcome(card));
+document.addEventListener('click', (event) => {
+  if (hoverCapable.matches || event.target.closest(disclosureSelector)) return;
+  disclosureGroups.forEach((group) => group.closeAll());
 });
 
 const initialIndex = panels.findIndex((panel) => `#${panel.id}` === window.location.hash);

@@ -169,16 +169,50 @@ p { line-height: 1.55; }
 
 @media (max-width: 600px) {
   html { scroll-snap-type: none; }
-  .deck-header { height: 58px; padding-inline: .8rem; }
-  .dial-nav { gap: .3rem; }
-  .dial-nav span { width: 32px; height: 32px; }
-  .panel { min-height: auto; padding: 6rem 1.2rem 3.5rem; }
+  .deck-header { height: 52px; padding-inline: .65rem; }
+  .dial-nav { gap: .22rem; }
+  .dial-nav span { width: 28px; height: 28px; font-size: .68rem; }
+  .dial-nav b { display: none; }
+  .panel { min-height: auto; padding: 4.9rem 1rem 2.75rem; }
   .panel:first-of-type { min-height: 100svh; }
-  h1 { font-size: clamp(3rem, 14vw, 4.6rem); }
-  .panel--problem h1 { font-size: clamp(2.55rem, 12vw, 4rem); }
-  h2 { font-size: clamp(2.2rem, 11vw, 3.4rem); }
-  .stat-block--compact { grid-template-columns: 1fr; }
+  .slide-topline { margin-bottom: 1rem; }
+  .eyebrow { font-size: .72rem; }
+  h1 { margin-bottom: 1rem; font-size: clamp(2.65rem, 11.5vw, 3.4rem); line-height: 1; }
+  .panel--problem h1 { font-size: clamp(2.55rem, 11vw, 3.2rem); }
+  h2 { font-size: clamp(2rem, 9.5vw, 2.55rem); line-height: 1.02; }
+  .lede { font-size: 1.03rem; line-height: 1.48; }
+  .section-heading--row > p { margin: .85rem 0 0; font-size: .98rem; line-height: 1.5; }
+  .problem-layout { gap: 1.75rem; }
+  .problem-evidence { gap: .8rem; }
+  .mini-venn svg { width: min(100%, 290px); }
+  .stat-block--compact { grid-template-columns: auto 1fr; gap: .8rem; padding: 1rem 0; }
   .stat-block--compact .stat { grid-row: auto; }
+  .stat { font-size: 4.4rem; }
+  .stat-block--compact p { font-size: .94rem; line-height: 1.4; }
   .pathway--horizontal { grid-template-columns: repeat(4, 1fr); }
+  .pathway__step { min-height: 56px; gap: .3rem; }
+  .pathway__step > span { width: 28px; height: 28px; }
+  .pathway__step b { padding-inline: .15rem; font-size: .68rem; line-height: 1.15; }
+  .actions-grid, .tradeoff-grid, .outcome-grid { gap: .75rem; margin-top: 1.35rem; }
+  .action { min-height: 150px; padding: 1.1rem; }
+  .action__index { font-size: .88rem; }
+  .action > span:last-child { min-height: auto; }
+  .action__title { font-size: 1.1rem; }
+  .action-description, .implementation-description, .tradeoff-description, .outcome-description { padding: .9rem 1rem; }
+  .action-description p, .implementation-description p, .tradeoff-description p, .outcome-description p { font-size: .95rem; line-height: 1.45; }
+  .implementation-grid { gap: 3rem; margin-top: 1.35rem; }
+  .implementation-card { min-height: 150px; padding: 1.1rem; }
+  .implementation-card > strong { font-size: 1.15rem; }
+  .implementation-group:not(:last-child)::before { height: 3rem; }
+  .implementation-group:not(:last-child)::after { top: calc(100% + 2.375rem); }
   .tradeoff-grid { grid-template-columns: 1fr; }
+  .tradeoff-card { min-height: 135px; padding: 1.05rem; }
+  .tradeoff-card > strong { min-height: auto; font-size: 1.08rem; }
+  #outcomes .section-heading { margin-bottom: 1.5rem; }
+  .outcome-grid { margin-top: 0; }
+  .outcome-card { min-height: 140px; padding: 1.05rem; }
+  .outcome-card strong { min-height: auto; font-size: 1.08rem; }
+  .panel--sources .section-heading { margin-bottom: 1.25rem; }
+  .sources li { padding: 1.1rem 0; font-size: .95rem; line-height: 1.5; }
+  .sources li::before { width: 2rem; }
 }
