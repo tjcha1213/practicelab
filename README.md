@@ -1,6 +1,6 @@
 # Credential Recognition Policy Brief
 
-A five-slide, five-minute interactive presentation based on `credential_recognition_brief.md`:
+A five-slide interactive presentation based on `credential_recognition_brief.md`:
 
 1. The problem
 2. Recommendations
@@ -8,8 +8,8 @@ A five-slide, five-minute interactive presentation based on `credential_recognit
 4. Tradeoffs
 5. Expected outcomes
 
-Interactive elements let viewers explore the access pathway, select each phase of
-the 100-day implementation plan, reveal responses to key tradeoffs, and open source
+Interactive elements let viewers explore the access pathway, select implementation
+workstreams, reveal responses to key tradeoffs, and open source
 notes without leaving the five-slide flow.
 
 ## Preview locally
