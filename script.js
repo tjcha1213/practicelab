@@ -82,9 +82,9 @@ document.querySelectorAll('[data-path-step]').forEach((button) => {
 });
 
 const phaseDetails = {
-  listen: 'Proceed only if a willing partner and a documented recognition barrier are identified.',
-  scope: 'Proceed only with a realistic qualification category, delivery capacity, transparent criteria, and a costed design.',
-  agree: 'Open intake only after responsibilities, safeguards, financing, and baseline measures are secured.'
+  listen: 'Proceed only if consultations confirm a documented recognition barrier and a willing host-government partner.',
+  scope: 'Proceed only with a realistic qualification category, transparent criteria, delivery capacity, and committed funding.',
+  agree: 'Open intake only after responsibilities, safeguards, baseline measures, and follow-up arrangements are secured.'
 };
 
 const phaseDetail = document.querySelector('#phase-detail b');
