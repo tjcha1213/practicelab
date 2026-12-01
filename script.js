@@ -27,6 +27,7 @@ previousButton.addEventListener('click', () => goTo(activeIndex - 1));
 nextButton.addEventListener('click', () => goTo(activeIndex + 1));
 
 document.addEventListener('keydown', (event) => {
+  if (document.querySelector('#source-dialog')?.open) return;
   if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(event.key)) {
     event.preventDefault();
     goTo(activeIndex + 1);
@@ -50,6 +51,15 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.55 });
 
 panels.forEach((panel) => observer.observe(panel));
+
+const sourceDialog = document.querySelector('#source-dialog');
+document.querySelectorAll('[data-open-sources]').forEach((button) => {
+  button.addEventListener('click', () => sourceDialog.showModal());
+});
+
+sourceDialog.addEventListener('click', (event) => {
+  if (event.target === sourceDialog) sourceDialog.close();
+});
 
 const initialIndex = panels.findIndex((panel) => `#${panel.id}` === window.location.hash);
 updateDeck(initialIndex >= 0 ? initialIndex : 0);

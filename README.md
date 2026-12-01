@@ -1,6 +1,12 @@
 # Credential Recognition Policy Brief
 
-An interactive presentation page based on `credential_recognition_brief.md`.
+A five-slide, five-minute interactive presentation based on `credential_recognition_brief.md`:
+
+1. The problem
+2. Recommendations
+3. Implementation
+4. Tradeoffs
+5. Expected outcomes
 
 ## Preview locally
 
